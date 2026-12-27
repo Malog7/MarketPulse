@@ -1,12 +1,12 @@
 import pandas as pd
 import pytest
 
-from src.analytics.returns import calculate_returns
+from src.analytics.benchmark import calculate_relative_performance
 from src.analytics.performance import (
     calculate_base_100,
     calculate_cumulative_returns,
 )
-from src.analytics.benchmark import calculate_relative_performance
+from src.analytics.returns import calculate_returns
 
 
 def test_financial_pipeline():
