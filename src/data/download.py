@@ -22,16 +22,19 @@ def download_prices(period: str = "1y", interval: str = "1d") -> pd.DataFrame:
         DataFrame with one row per date and one column per instrument.
 
     Raises:
-        RuntimeError: If Yahoo Finance returns no data
+        RuntimeError: If Yahoo Finance cannot be reached, returns no data
             or if one of the three series is missing.
     """
-    data = yf.download(
-        list(TICKERS.values()),
-        period=period,
-        interval=interval,
-        auto_adjust=False,
-        progress=False,
-    )
+    try:
+        data = yf.download(
+            list(TICKERS.values()),
+            period=period,
+            interval=interval,
+            auto_adjust=False,
+            progress=False,
+        )
+    except Exception as error:
+        raise RuntimeError(f"Yahoo Finance is unavailable: {error}") from error
 
     if data is None or data.empty:
         raise RuntimeError("Yahoo Finance returned no data.")
