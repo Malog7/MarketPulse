@@ -82,6 +82,22 @@ def build_context(prices: pd.DataFrame) -> html.P:
     )
 
 
+def build_error_message(message: str) -> html.P:
+    """Show a readable message instead of the results."""
+    return html.P(message, style={"color": "#b00020", "fontWeight": "bold"})
+
+
+def build_error_layout(message: str) -> html.Div:
+    """Page shown when the data cannot be loaded at all."""
+    return html.Div(
+        [
+            html.H1("MarketPulse"),
+            build_error_message(message),
+            html.P("Vérifiez votre connexion internet, puis relancez l'application."),
+        ]
+    )
+
+
 def build_layout(prices: pd.DataFrame) -> html.Div:
     """Assemble the dashboard page."""
     return html.Div(
