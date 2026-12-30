@@ -40,8 +40,8 @@ def test_period_without_common_dates():
     assert len(figure.data) == 0
 
 
-def test_app_starts_without_data(monkeypatch):
-    """Test that the app shows an error page when Yahoo is down."""
+def test_app_starts_without_data(tmp_path, monkeypatch):
+    """Test that the app shows an error page when Yahoo is down and no cache exists."""
 
     def no_data(*args, **options):
         raise RuntimeError("Yahoo Finance returned no data.")

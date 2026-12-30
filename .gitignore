@@ -23,3 +23,6 @@ htmlcov/
 
 # Operating system
 .DS_Store
+
+# Downloaded prices
+data/cache/
