@@ -4,6 +4,7 @@ from dash import dcc, html
 
 from src.analytics.benchmark import calculate_relative_performance
 from src.analytics.performance import calculate_base_100, calculate_cumulative_returns
+from src.analytics.risk import calculate_risk_metrics
 
 BENCHMARK = "CAC40"
 
@@ -44,31 +45,50 @@ def build_figure(prices: pd.DataFrame) -> go.Figure:
     return figure
 
 
-def build_indicators(prices: pd.DataFrame) -> html.Div:
-    """Show the performance of each series and its gap with the CAC 40."""
+def build_indicators(prices: pd.DataFrame) -> html.Table:
+    """Show performance and risk indicators."""
     cumulative = calculate_cumulative_returns(prices)
     relative = calculate_relative_performance(cumulative, BENCHMARK)
+    risk = calculate_risk_metrics(prices)[0] if len(prices) >= 3 else None
 
     rows = []
     for column in prices.columns:
         performance = cumulative[column].iloc[-1] * 100
+
         if column == BENCHMARK:
             gap = "référence"
         else:
             gap = f"{relative[column].iloc[-1] * 100:+.2f} pts"
+
+        volatility = "N/D"
+        drawdown = "N/D"
+
+        if risk is not None:
+            volatility = f"{risk.loc[column, 'annualized_volatility'] * 100:.1f} %"
+            drawdown = f"{risk.loc[column, 'max_drawdown'] * 100:.1f} %"
+
         rows.append(
             html.Tr(
                 [
                     html.Td(NAMES.get(column, column)),
                     html.Td(f"{performance:+.2f} %"),
                     html.Td(gap),
+                    html.Td(volatility),
+                    html.Td(drawdown),
                 ]
             )
         )
 
     header = html.Tr(
-        [html.Th("Instrument"), html.Th("Performance"), html.Th("Écart avec le CAC 40")]
+        [
+            html.Th("Instrument"),
+            html.Th("Performance"),
+            html.Th("Écart avec le CAC 40"),
+            html.Th("Volatilité annualisée"),
+            html.Th("Baisse maximale"),
+        ]
     )
+
     return html.Table([html.Thead(header), html.Tbody(rows)])
 
 
