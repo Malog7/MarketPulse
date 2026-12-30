@@ -7,6 +7,12 @@ from src.analytics.performance import calculate_base_100, calculate_cumulative_r
 
 BENCHMARK = "CAC40"
 
+PERIODS = {
+    "3 mois": 3,
+    "6 mois": 6,
+    "1 an": 12,
+}
+
 NAMES = {
     "BNP": "BNP Paribas",
     "SG": "Société Générale",
@@ -82,8 +88,15 @@ def build_layout(prices: pd.DataFrame) -> html.Div:
         [
             html.H1("MarketPulse"),
             html.H2("BNP Paribas et Société Générale face au CAC 40"),
-            build_context(prices),
-            build_indicators(prices),
+            html.Label("Période d'analyse"),
+            dcc.RadioItems(
+                id="period-selector",
+                options=list(PERIODS),
+                value="1 an",
+                inline=True,
+            ),
+            html.Div(id="context", children=build_context(prices)),
+            html.Div(id="indicators", children=build_indicators(prices)),
             dcc.Graph(id="base-100-chart", figure=build_figure(prices)),
         ]
     )
