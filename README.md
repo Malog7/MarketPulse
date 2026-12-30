@@ -8,12 +8,13 @@ MarketPulse compare sur un an les performances de BNP Paribas et de Société G�
 
 ## Équipe
 
-| Membre | GitHub | Rôle |
+
+| Membre | GitHub | Contribution au projet |
 |---|---|---|
-| Malo Grasmuck | @Malog7 | Calculs financiers, indicateurs de risque, tests, CI |
-| Maxence Batongue | @Lapoutre772 | Téléchargement et nettoyage des données, dashboard, documentation |
-| Alban Deboichet | @Albadu78 | – |
-| Leopold Lefebure de Boulongne | @LeopoldLef | – |
+| Malo Grasmuck | @Malog7 | Calculs financiers, risque, tests, CI et revues de code |
+| Maxence Batongue | @Lapoutre772 | Acquisition et nettoyage des données, dashboard, documentation et revues de code |
+| Alban Deboichet | @Albadu78 | Aucune contribution visible dans le dépôt à la date du rendu |
+| Leopold Lefebure de Boulongne | @LeopoldLef | Aucune contribution visible dans le dépôt à la date du rendu |
 
 ## Instruments
 
@@ -35,6 +36,8 @@ Sous Linux, une seule commande installe les dépendances, lance les tests puis d
 
 Le dashboard s'ouvre ensuite sur http://127.0.0.1:8050/.
 
+Dans GitHub Codespaces, ouvrir le port 8050 depuis l'onglet Ports
+pour accéder au dashboard.
 Sous Windows (PowerShell) :
 
 ```powershell
@@ -81,7 +84,7 @@ Le dashboard ne refait aucun calcul : il appelle les fonctions de `src/analytics
 - Base 100 : prix du jour / premier prix x 100.
 - Écart avec l'indice : performance de l'action moins performance du CAC 40.
 - Seules les dates où les trois séries ont un prix sont gardées. Une date en double garde son dernier prix. Aucun prix manquant n'est inventé.
-
+- Les performances sont recalculées à partir de la première date de la période sélectionnée.
 ## Données et cache
 
 Chaque téléchargement réussi est enregistré dans `data/cache/prices.csv`. Si Yahoo Finance ne répond pas au lancement suivant, le dashboard affiche ces données en le signalant clairement. Sans connexion ni cache, une page d'erreur s'affiche à la place du dashboard. Le cache n'est pas versionné.
@@ -96,3 +99,7 @@ Chaque téléchargement réussi est enregistré dans `data/cache/prices.csv`. Si
 
 - [Cahier des charges](docs/PROJECT_SCOPE.md)
 - [Backlog](https://github.com/Malog7/MarketPulse/issues)
+- [Pull Requests](https://github.com/Malog7/MarketPulse/pulls)
+
+Le développement suit un processus collaboratif : issue, branche,
+commit, Pull Request, revue de code et fusion.
