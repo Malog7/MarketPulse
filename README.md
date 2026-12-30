@@ -12,6 +12,8 @@ MarketPulse compare sur un an les performances de BNP Paribas et de Société G�
 |---|---|---|
 | Malo Grasmuck | @Malog7 | Calculs financiers, indicateurs de risque, tests, CI |
 | Maxence Batongue | @Lapoutre772 | Téléchargement et nettoyage des données, dashboard, documentation |
+| Alban Deboichet | @Albadu78 | – |
+| Leopold Lefebure de Boulongne | @LeopoldLef | – |
 
 ## Instruments
 
