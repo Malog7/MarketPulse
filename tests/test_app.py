@@ -33,7 +33,7 @@ def test_indicators_values(prices):
     rows = table.children[1].children
     bnp = [cell.children for cell in rows[0].children]
 
-    assert bnp == ["BNP Paribas", "+10.00 %", "+8.00 pts"]
+    assert bnp[:3] == ["BNP Paribas", "+10.00 %", "+8.00 pts"]
 
 
 def test_benchmark_has_no_gap(prices):
@@ -62,3 +62,21 @@ def test_layout_contains_chart(prices):
     assert any(
         getattr(child, "id", None) == "base-100-chart" for child in layout.children
     )
+
+
+def test_indicators_show_risk():
+    """Test the volatility and the maximum drawdown shown for BNP."""
+    prices = pd.DataFrame(
+        {
+            "BNP": [100, 120, 90, 130],
+            "SG": [50, 52, 51, 53],
+            "CAC40": [7000, 7070, 7040, 7100],
+        },
+        index=pd.to_datetime(["2026-01-05", "2026-01-06", "2026-01-07", "2026-01-08"]),
+    )
+
+    table = build_indicators(prices)
+    bnp = [cell.children for cell in table.children[1].children[0].children]
+
+    assert bnp[4] == "-25.0 %"
+    assert bnp[3].endswith(" %")
