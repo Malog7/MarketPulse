@@ -74,6 +74,24 @@ def test_remove_duplicates():
     assert result.loc["2026-01-06", "BNP"] == 999
 
 
+def test_unsorted_dates_with_duplicates():
+    """Test that duplicates keep the last price even when dates are unsorted."""
+    prices = make_prices(
+        ["2026-01-07", "2026-01-05", "2026-01-07", "2026-01-06", "2026-01-05"],
+        [102, 100, 202, 101, 200],
+        [52, 50, 62, 51, 60],
+        [7020, 7000, 7120, 7010, 7100],
+    )
+
+    result = clean_prices(prices)
+
+    assert list(result.index) == list(
+        pd.to_datetime(["2026-01-05", "2026-01-06", "2026-01-07"])
+    )
+    assert list(result["BNP"]) == [200, 101, 202]
+    assert list(result["CAC40"]) == [7100, 7010, 7120]
+
+
 def test_empty_prices():
     """Test that empty data raises an error."""
     with pytest.raises(ValueError):

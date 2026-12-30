@@ -17,8 +17,8 @@ def clean_prices(prices: pd.DataFrame) -> pd.DataFrame:
     """Make the price series comparable.
 
     The steps are:
-    - sort the dates in chronological order;
     - keep only the last price when a date appears twice;
+    - sort the dates in chronological order;
     - drop every date where at least one instrument has no price.
 
     No price is ever invented: a missing value removes the whole date.
@@ -36,8 +36,8 @@ def clean_prices(prices: pd.DataFrame) -> pd.DataFrame:
     if prices.empty:
         raise ValueError("Price data cannot be empty.")
 
-    cleaned = prices.sort_index()
-    cleaned = cleaned[~cleaned.index.duplicated(keep="last")]
+    cleaned = prices[~prices.index.duplicated(keep="last")]
+    cleaned = cleaned.sort_index()
     cleaned = cleaned.dropna(how="any")
 
     if cleaned.empty:
