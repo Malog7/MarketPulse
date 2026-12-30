@@ -1,7 +1,14 @@
-pandas
-numpy
-yfinance
-dash
-plotly
-pytest
-ruff
+# Data processing
+pandas==3.1.2
+numpy==2.5.5
+
+# Financial data
+yfinance==1.9.0
+
+# Dashboard
+dash==4.5.2
+plotly==7.3.0
+
+# Testing and code quality
+pytest==9.2.0
+ruff==0.17.8
