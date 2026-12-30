@@ -80,3 +80,10 @@ def test_indicators_show_risk():
 
     assert bnp[4] == "-25.0 %"
     assert bnp[3].endswith(" %")
+
+
+def test_risk_unavailable_with_two_prices(prices):
+    table = build_indicators(prices.iloc[:2])
+    bnp = [cell.children for cell in table.children[1].children[0].children]
+
+    assert bnp[3:] == ["N/D", "N/D"]
